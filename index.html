@@ -1,10 +1,48 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>랜덤 주사위</title>
   <style>
+    :root[data-theme="dark"] {
+      --bg: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      --text: #ffffff;
+      --subtitle: #aad4f5;
+      --label: #aad4f5;
+      --dice-bg: #ffffff;
+      --dot-color: #2c2c2c;
+      --count-btn-border: #aad4f5;
+      --count-btn-color: #aad4f5;
+      --count-btn-active-bg: #aad4f5;
+      --count-btn-active-color: #1a1a2e;
+      --result-color: #aad4f5;
+      --result-span: #ffffff;
+      --toggle-bg: rgba(255,255,255,0.15);
+      --toggle-hover: rgba(255,255,255,0.25);
+      --toggle-color: #fff;
+      --dice-shadow: 0 10px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    :root[data-theme="light"] {
+      --bg: linear-gradient(135deg, #e8f4fd, #d0e8f7, #b8d9f0);
+      --text: #1a1a2e;
+      --subtitle: #2c6899;
+      --label: #2c6899;
+      --dice-bg: #ffffff;
+      --dot-color: #2c2c2c;
+      --count-btn-border: #2c6899;
+      --count-btn-color: #2c6899;
+      --count-btn-active-bg: #2c6899;
+      --count-btn-active-color: #ffffff;
+      --result-color: #2c6899;
+      --result-span: #1a1a2e;
+      --toggle-bg: rgba(0,0,0,0.12);
+      --toggle-hover: rgba(0,0,0,0.2);
+      --toggle-color: #1a1a2e;
+      --dice-shadow: 0 10px 40px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -13,26 +51,68 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      background: var(--bg);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-family: 'Segoe UI', sans-serif;
-      color: #fff;
+      color: var(--text);
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* 다크/라이트 토글 버튼 */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 52px;
+      height: 28px;
+      background: var(--toggle-bg);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+      transition: background 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background: var(--toggle-hover);
+    }
+
+    .toggle-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    [data-theme="light"] .toggle-thumb {
+      transform: translateX(24px);
     }
 
     h1 {
       font-size: 2.5rem;
       margin-bottom: 10px;
       letter-spacing: 2px;
-      text-shadow: 0 0 20px rgba(100, 200, 255, 0.5);
+      color: var(--text);
+      text-shadow: 0 0 20px rgba(100, 200, 255, 0.3);
+      transition: color 0.4s;
     }
 
     .subtitle {
-      color: #aad4f5;
+      color: var(--subtitle);
       margin-bottom: 50px;
       font-size: 1rem;
+      transition: color 0.4s;
     }
 
     .dice-container {
@@ -46,13 +126,13 @@
     .dice {
       width: 110px;
       height: 110px;
-      background: #fff;
+      background: var(--dice-bg);
       border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.8);
-      transition: transform 0.1s ease;
+      box-shadow: var(--dice-shadow);
+      transition: transform 0.1s ease, box-shadow 0.4s;
       position: relative;
       cursor: pointer;
     }
@@ -69,7 +149,6 @@
       100% { transform: rotateZ(0deg) scale(1); }
     }
 
-    /* 주사위 점 레이아웃 */
     .dots {
       width: 80px;
       height: 80px;
@@ -83,10 +162,11 @@
     .dot {
       width: 18px;
       height: 18px;
-      background: #2c2c2c;
+      background: var(--dot-color);
       border-radius: 50%;
       justify-self: center;
       align-self: center;
+      transition: background 0.4s;
     }
 
     .dot.hidden {
@@ -102,7 +182,8 @@
 
     .dice-count-label {
       font-size: 1rem;
-      color: #aad4f5;
+      color: var(--label);
+      transition: color 0.4s;
     }
 
     .dice-count-selector {
@@ -114,9 +195,9 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      border: 2px solid #aad4f5;
+      border: 2px solid var(--count-btn-border);
       background: transparent;
-      color: #aad4f5;
+      color: var(--count-btn-color);
       font-size: 1.1rem;
       cursor: pointer;
       transition: all 0.2s;
@@ -124,8 +205,8 @@
 
     .count-btn.active,
     .count-btn:hover {
-      background: #aad4f5;
-      color: #1a1a2e;
+      background: var(--count-btn-active-bg);
+      color: var(--count-btn-active-color);
       font-weight: bold;
     }
 
@@ -155,19 +236,26 @@
 
     .result-sum {
       font-size: 1.2rem;
-      color: #aad4f5;
+      color: var(--result-color);
       min-height: 30px;
+      transition: color 0.4s;
     }
 
     .result-sum span {
       font-size: 1.8rem;
       font-weight: bold;
-      color: #fff;
-      text-shadow: 0 0 15px rgba(100,200,255,0.8);
+      color: var(--result-span);
+      text-shadow: 0 0 15px rgba(100,200,255,0.5);
+      transition: color 0.4s;
     }
   </style>
 </head>
 <body>
+
+  <!-- 다크/라이트 토글 -->
+  <button class="theme-toggle" id="themeToggle" title="테마 변경">
+    <div class="toggle-thumb" id="toggleThumb">🌙</div>
+  </button>
 
   <h1>🎲 랜덤 주사위</h1>
   <p class="subtitle">버튼을 눌러 주사위를 굴려보세요!</p>
@@ -188,7 +276,6 @@
   </div>
 
   <script>
-    // 각 숫자별 점 위치 (3x3 그리드, 9칸 인덱스 0~8)
     const dotPatterns = {
       1: [4],
       2: [2, 6],
@@ -200,6 +287,26 @@
 
     let diceCount = 1;
 
+    // 테마 토글
+    const html = document.documentElement;
+    const thumb = document.getElementById('toggleThumb');
+
+    function applyTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      thumb.textContent = theme === 'dark' ? '🌙' : '☀️';
+      localStorage.setItem('theme', theme);
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // 저장된 테마 불러오기
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    applyTheme(savedTheme);
+
+    // 주사위 생성
     function createDiceEl() {
       const dice = document.createElement('div');
       dice.className = 'dice';
@@ -236,7 +343,7 @@
 
       diceEls.forEach(dice => {
         dice.classList.remove('rolling');
-        void dice.offsetWidth; // reflow
+        void dice.offsetWidth;
         dice.classList.add('rolling');
 
         const val = Math.floor(Math.random() * 6) + 1;
@@ -257,7 +364,6 @@
       }
     }
 
-    // 개수 선택
     document.getElementById('countSelector').addEventListener('click', e => {
       if (!e.target.dataset.count) return;
       document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));
@@ -269,7 +375,6 @@
 
     document.getElementById('rollBtn').addEventListener('click', rollAll);
 
-    // 초기 렌더링
     renderDice(1);
   </script>
 </body>
