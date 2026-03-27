@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>랜덤 주사위</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(100, 200, 255, 0.5);
+    }
+
+    .subtitle {
+      color: #aad4f5;
+      margin-bottom: 50px;
+      font-size: 1rem;
+    }
+
+    .dice-container {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 50px;
+    }
+
+    .dice {
+      width: 110px;
+      height: 110px;
+      background: #fff;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.8);
+      transition: transform 0.1s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .dice.rolling {
+      animation: roll 0.5s ease;
+    }
+
+    @keyframes roll {
+      0%   { transform: rotateZ(0deg) scale(1); }
+      25%  { transform: rotateZ(10deg) scale(0.9); }
+      50%  { transform: rotateZ(-10deg) scale(1.1); }
+      75%  { transform: rotateZ(5deg) scale(0.95); }
+      100% { transform: rotateZ(0deg) scale(1); }
+    }
+
+    /* 주사위 점 레이아웃 */
+    .dots {
+      width: 80px;
+      height: 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      background: #2c2c2c;
+      border-radius: 50%;
+      justify-self: center;
+      align-self: center;
+    }
+
+    .dot.hidden {
+      visibility: hidden;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .dice-count-label {
+      font-size: 1rem;
+      color: #aad4f5;
+    }
+
+    .dice-count-selector {
+      display: flex;
+      gap: 12px;
+    }
+
+    .count-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #aad4f5;
+      background: transparent;
+      color: #aad4f5;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .count-btn.active,
+    .count-btn:hover {
+      background: #aad4f5;
+      color: #1a1a2e;
+      font-weight: bold;
+    }
+
+    .roll-btn {
+      padding: 16px 60px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, #e94560, #c23152);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(233,69,96,0.5);
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 1px;
+    }
+
+    .roll-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(233,69,96,0.6);
+    }
+
+    .roll-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 12px rgba(233,69,96,0.4);
+    }
+
+    .result-sum {
+      font-size: 1.2rem;
+      color: #aad4f5;
+      min-height: 30px;
+    }
+
+    .result-sum span {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 15px rgba(100,200,255,0.8);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎲 랜덤 주사위</h1>
+  <p class="subtitle">버튼을 눌러 주사위를 굴려보세요!</p>
+
+  <div class="dice-container" id="diceContainer"></div>
+
+  <div class="controls">
+    <div class="dice-count-label">주사위 개수</div>
+    <div class="dice-count-selector" id="countSelector">
+      <button class="count-btn active" data-count="1">1</button>
+      <button class="count-btn" data-count="2">2</button>
+      <button class="count-btn" data-count="3">3</button>
+      <button class="count-btn" data-count="4">4</button>
+      <button class="count-btn" data-count="5">5</button>
+    </div>
+    <button class="roll-btn" id="rollBtn">굴리기!</button>
+    <div class="result-sum" id="resultSum"></div>
+  </div>
+
+  <script>
+    // 각 숫자별 점 위치 (3x3 그리드, 9칸 인덱스 0~8)
+    const dotPatterns = {
+      1: [4],
+      2: [2, 6],
+      3: [2, 4, 6],
+      4: [0, 2, 6, 8],
+      5: [0, 2, 4, 6, 8],
+      6: [0, 2, 3, 5, 6, 8],
+    };
+
+    let diceCount = 1;
+
+    function createDiceEl() {
+      const dice = document.createElement('div');
+      dice.className = 'dice';
+      const dots = document.createElement('div');
+      dots.className = 'dots';
+      for (let i = 0; i < 9; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot hidden';
+        dots.appendChild(dot);
+      }
+      dice.appendChild(dots);
+      return dice;
+    }
+
+    function renderDice(count) {
+      const container = document.getElementById('diceContainer');
+      container.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        container.appendChild(createDiceEl());
+      }
+    }
+
+    function showValue(diceEl, value) {
+      const allDots = diceEl.querySelectorAll('.dot');
+      allDots.forEach(d => d.classList.add('hidden'));
+      dotPatterns[value].forEach(idx => {
+        allDots[idx].classList.remove('hidden');
+      });
+    }
+
+    function rollAll() {
+      const diceEls = document.querySelectorAll('.dice');
+      const values = [];
+
+      diceEls.forEach(dice => {
+        dice.classList.remove('rolling');
+        void dice.offsetWidth; // reflow
+        dice.classList.add('rolling');
+
+        const val = Math.floor(Math.random() * 6) + 1;
+        values.push(val);
+        showValue(dice, val);
+
+        dice.addEventListener('animationend', () => {
+          dice.classList.remove('rolling');
+        }, { once: true });
+      });
+
+      const sum = values.reduce((a, b) => a + b, 0);
+      const resultEl = document.getElementById('resultSum');
+      if (values.length > 1) {
+        resultEl.innerHTML = `합계: <span>${sum}</span>`;
+      } else {
+        resultEl.innerHTML = `결과: <span>${values[0]}</span>`;
+      }
+    }
+
+    // 개수 선택
+    document.getElementById('countSelector').addEventListener('click', e => {
+      if (!e.target.dataset.count) return;
+      document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      diceCount = parseInt(e.target.dataset.count);
+      renderDice(diceCount);
+      document.getElementById('resultSum').innerHTML = '';
+    });
+
+    document.getElementById('rollBtn').addEventListener('click', rollAll);
+
+    // 초기 렌더링
+    renderDice(1);
+  </script>
+</body>
+</html>
