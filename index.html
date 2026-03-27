@@ -3,432 +3,385 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>랜덤 주사위 굴리기 - 온라인 무료 주사위</title>
-  <meta name="description" content="온라인 무료 랜덤 주사위 굴리기! 1~5개의 주사위를 한 번에 굴려보세요. 보드게임, 탁상 RPG, 수업 활동에 완벽한 무료 도구입니다." />
-  <meta name="keywords" content="주사위, 랜덤 주사위, 온라인 주사위, 무료 주사위, 주사위 굴리기, 보드게임, dice roller" />
-  <meta name="author" content="SM0625" />
-  <meta property="og:title" content="랜덤 주사위 굴리기 - 온라인 무료 주사위" />
-  <meta property="og:description" content="언제 어디서나 무료로 사용할 수 있는 온라인 주사위 굴리기 도구입니다." />
+  <title>온라인 주사위 굴리기 - 무료 랜덤 다이스 | 보드게임 확률 계산</title>
+  <meta name="description" content="무료 온라인 주사위 굴리기 도구. 1~5개 주사위를 동시에 굴리고 합계를 자동 계산. 주사위 게임 규칙, 확률표, 보드게임 가이드까지 한 번에!" />
+  <meta name="keywords" content="주사위 굴리기, 온라인 주사위, 랜덤 주사위, 무료 주사위, 주사위 확률, 보드게임, 주사위 게임, dice roller, 주사위 합계" />
+  <meta name="author" content="주사위 굴리기" />
+  <meta property="og:title" content="온라인 주사위 굴리기 - 무료 랜덤 다이스" />
+  <meta property="og:description" content="클릭 한 번으로 주사위를 굴리세요. 주사위 게임 규칙과 확률 계산까지 제공하는 무료 도구입니다." />
   <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://product-mypage.pages.dev/" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1980071853132734"
      crossorigin="anonymous"></script>
   <style>
     :root[data-theme="dark"] {
-      --bg: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
-      --surface: rgba(255,255,255,0.05);
-      --surface-hover: rgba(255,255,255,0.09);
-      --border: rgba(255,255,255,0.1);
-      --text: #ffffff;
-      --text-muted: #aad4f5;
-      --dice-bg: #ffffff;
-      --dot-color: #2c2c2c;
-      --count-btn-border: #aad4f5;
-      --count-btn-color: #aad4f5;
-      --count-btn-active-bg: #aad4f5;
-      --count-btn-active-color: #1a1a2e;
-      --result-color: #aad4f5;
-      --toggle-bg: rgba(255,255,255,0.15);
-      --toggle-hover: rgba(255,255,255,0.25);
-      --nav-bg: rgba(15,20,50,0.85);
-      --footer-bg: rgba(0,0,0,0.3);
-      --dice-shadow: 0 10px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.8);
-      --card-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      --bg: linear-gradient(160deg, #0d1117 0%, #161b27 50%, #0d1f3c 100%);
+      --surface: rgba(255,255,255,0.04);
+      --surface-2: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.08);
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --text-accent: #79c0ff;
+      --dice-bg: #f5f5f5;
+      --dot-color: #1c1c1e;
+      --nav-bg: rgba(13,17,23,0.92);
+      --footer-bg: rgba(0,0,0,0.4);
+      --toggle-bg: rgba(255,255,255,0.1);
+      --toggle-hover: rgba(255,255,255,0.18);
+      --accent: #e94560;
+      --accent-2: #58a6ff;
+      --table-head: rgba(88,166,255,0.12);
+      --table-stripe: rgba(255,255,255,0.02);
     }
-
     :root[data-theme="light"] {
-      --bg: linear-gradient(135deg, #f0f7ff, #ddeeff, #c8e4f8);
-      --surface: rgba(255,255,255,0.7);
-      --surface-hover: rgba(255,255,255,0.9);
-      --border: rgba(0,0,0,0.1);
-      --text: #1a1a2e;
-      --text-muted: #2c6899;
+      --bg: linear-gradient(160deg, #f6f8fa 0%, #eaf2ff 50%, #ddeeff 100%);
+      --surface: rgba(255,255,255,0.8);
+      --surface-2: rgba(255,255,255,1);
+      --border: rgba(0,0,0,0.08);
+      --text: #1c2128;
+      --text-muted: #57606a;
+      --text-accent: #0969da;
       --dice-bg: #ffffff;
-      --dot-color: #2c2c2c;
-      --count-btn-border: #2c6899;
-      --count-btn-color: #2c6899;
-      --count-btn-active-bg: #2c6899;
-      --count-btn-active-color: #ffffff;
-      --result-color: #2c6899;
-      --toggle-bg: rgba(0,0,0,0.12);
-      --toggle-hover: rgba(0,0,0,0.2);
-      --nav-bg: rgba(255,255,255,0.9);
-      --footer-bg: rgba(0,0,0,0.07);
-      --dice-shadow: 0 10px 40px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.9);
-      --card-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      --dot-color: #1c1c1e;
+      --nav-bg: rgba(255,255,255,0.92);
+      --footer-bg: rgba(0,0,0,0.05);
+      --toggle-bg: rgba(0,0,0,0.08);
+      --toggle-hover: rgba(0,0,0,0.14);
+      --accent: #cf222e;
+      --accent-2: #0969da;
+      --table-head: rgba(9,105,218,0.08);
+      --table-stripe: rgba(0,0,0,0.02);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       min-height: 100vh;
       background: var(--bg);
-      font-family: 'Segoe UI', sans-serif;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text);
       transition: background 0.4s, color 0.4s;
+      line-height: 1.6;
     }
 
-    /* ── 네비게이션 ── */
+    /* ── NAV ── */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
+      position: fixed; top: 0; left: 0; right: 0;
       background: var(--nav-bg);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding: 0 30px;
-      height: 60px;
-      display: flex;
-      align-items: center;
+      height: 58px;
+      display: flex; align-items: center;
       justify-content: space-between;
-      z-index: 100;
+      padding: 0 24px;
+      z-index: 200;
       transition: background 0.4s, border-color 0.4s;
     }
 
-    .nav-logo {
-      font-size: 1.2rem;
-      font-weight: bold;
-      color: var(--text);
-      text-decoration: none;
-    }
+    .nav-logo { font-size: 1.1rem; font-weight: 700; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; }
 
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-
+    .nav-links { display: flex; gap: 6px; list-style: none; }
     .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.2s;
+      color: var(--text-muted); text-decoration: none;
+      font-size: 0.875rem; padding: 6px 12px;
+      border-radius: 6px; transition: all 0.2s;
     }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
 
     .theme-toggle {
-      width: 52px;
-      height: 28px;
-      background: var(--toggle-bg);
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      padding: 3px;
+      width: 50px; height: 26px; background: var(--toggle-bg);
+      border: 1px solid var(--border); border-radius: 50px;
+      cursor: pointer; display: flex; align-items: center; padding: 2px;
       transition: background 0.3s;
     }
-
     .theme-toggle:hover { background: var(--toggle-hover); }
-
     .toggle-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      transition: transform 0.3s ease;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      width: 20px; height: 20px; border-radius: 50%; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; transition: transform 0.3s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
     }
-
     [data-theme="light"] .toggle-thumb { transform: translateX(24px); }
 
-    /* ── 히어로 섹션 ── */
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* ── HERO ── */
     .hero {
-      padding: 120px 20px 60px;
+      padding: 100px 20px 20px;
       text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      color: var(--text-accent);
+      margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-size: 2.8rem;
-      margin-bottom: 12px;
-      letter-spacing: 2px;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.2;
     }
 
-    .hero .subtitle {
+    .hero-desc {
+      font-size: 1.05rem;
       color: var(--text-muted);
-      font-size: 1.1rem;
-      margin-bottom: 50px;
+      margin-bottom: 48px;
+      max-width: 520px;
+      margin-left: auto; margin-right: auto;
     }
 
-    /* ── 주사위 ── */
+    /* ── DICE ── */
+    .dice-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 20px;
+      max-width: 700px;
+      margin: 0 auto 80px;
+    }
+
     .dice-container {
-      display: flex;
-      gap: 30px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 40px;
+      display: flex; gap: 24px; flex-wrap: wrap;
+      justify-content: center; margin-bottom: 36px;
     }
 
     .dice {
-      width: 110px;
-      height: 110px;
+      width: 100px; height: 100px;
       background: var(--dice-bg);
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--dice-shadow);
-      transition: transform 0.1s ease, box-shadow 0.4s;
-      cursor: pointer;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.15);
+      transition: box-shadow 0.4s;
+      cursor: default;
     }
 
     .dice.rolling { animation: roll 0.5s ease; }
 
     @keyframes roll {
-      0%   { transform: rotateZ(0deg) scale(1); }
-      25%  { transform: rotateZ(10deg) scale(0.9); }
-      50%  { transform: rotateZ(-10deg) scale(1.1); }
-      75%  { transform: rotateZ(5deg) scale(0.95); }
-      100% { transform: rotateZ(0deg) scale(1); }
+      0%   { transform: scale(1) rotate(0deg); }
+      20%  { transform: scale(0.88) rotate(-12deg); }
+      50%  { transform: scale(1.1) rotate(8deg); }
+      80%  { transform: scale(0.95) rotate(-4deg); }
+      100% { transform: scale(1) rotate(0deg); }
     }
 
     .dots {
-      width: 80px;
-      height: 80px;
+      width: 74px; height: 74px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: 4px;
-      padding: 4px;
+      gap: 3px; padding: 3px;
     }
 
     .dot {
-      width: 18px;
-      height: 18px;
+      width: 16px; height: 16px;
       background: var(--dot-color);
       border-radius: 50%;
-      justify-self: center;
-      align-self: center;
+      justify-self: center; align-self: center;
     }
 
     .dot.hidden { visibility: hidden; }
 
-    /* ── 컨트롤 ── */
-    .controls {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      margin-bottom: 60px;
-    }
+    .controls { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 
-    .dice-count-label { font-size: 1rem; color: var(--text-muted); }
+    .count-label { font-size: 0.875rem; color: var(--text-muted); font-weight: 500; }
 
-    .dice-count-selector { display: flex; gap: 12px; }
+    .count-selector { display: flex; gap: 10px; }
 
     .count-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 2px solid var(--count-btn-border);
-      background: transparent;
-      color: var(--count-btn-color);
-      font-size: 1.1rem;
-      cursor: pointer;
-      transition: all 0.2s;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2); color: var(--text-muted);
+      font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
     }
 
-    .count-btn.active,
-    .count-btn:hover {
-      background: var(--count-btn-active-bg);
-      color: var(--count-btn-active-color);
-      font-weight: bold;
+    .count-btn.active, .count-btn:hover {
+      border-color: var(--accent-2);
+      background: var(--accent-2);
+      color: #fff;
     }
 
     .roll-btn {
-      padding: 16px 60px;
-      font-size: 1.3rem;
-      font-weight: bold;
+      padding: 14px 56px; font-size: 1.15rem; font-weight: 700;
       background: linear-gradient(135deg, #e94560, #c23152);
-      color: #fff;
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 6px 24px rgba(233,69,96,0.5);
+      color: #fff; border: none; border-radius: 50px; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(233,69,96,0.4);
       transition: transform 0.15s, box-shadow 0.15s;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
     }
+    .roll-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(233,69,96,0.55); }
+    .roll-btn:active { transform: translateY(1px); }
 
-    .roll-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(233,69,96,0.6); }
-    .roll-btn:active { transform: translateY(1px); box-shadow: 0 3px 12px rgba(233,69,96,0.4); }
-
-    .result-sum { font-size: 1.2rem; color: var(--result-color); min-height: 30px; }
-    .result-sum span { font-size: 1.8rem; font-weight: bold; color: var(--text); }
-
-    /* ── 컨텐츠 섹션 ── */
-    .content-section {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 20px 80px;
+    .result-display {
+      min-height: 36px; font-size: 1.05rem;
+      color: var(--text-muted); text-align: center;
     }
+    .result-display strong { font-size: 1.7rem; color: var(--text); font-weight: 800; }
 
-    .section-title {
-      font-size: 1.6rem;
-      font-weight: bold;
-      margin-bottom: 24px;
-      color: var(--text);
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--border);
-    }
+    /* ── SECTIONS ── */
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
 
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      margin-bottom: 60px;
-    }
+    .section { padding: 64px 0; border-top: 1px solid var(--border); }
+
+    .section-header { margin-bottom: 32px; }
+    .section-header h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+    .section-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* 카드 그리드 */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      transition: background 0.3s, box-shadow 0.3s;
-      box-shadow: var(--card-shadow);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .card:hover { background: var(--surface-2); border-color: var(--accent-2); }
+
+    .card-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* 게임 규칙 */
+    .game-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .game-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
     }
 
-    .card:hover { background: var(--surface-hover); }
-
-    .card-icon { font-size: 2rem; margin-bottom: 12px; }
-    .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text); }
-    .card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
-
-    /* 사용 방법 */
-    .steps { display: flex; flex-direction: column; gap: 16px; margin-bottom: 60px; }
-
-    .step {
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+    .game-header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px 22px;
+      cursor: pointer; user-select: none;
     }
 
-    .step-num {
-      min-width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #e94560, #c23152);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 1rem;
+    .game-header:hover { background: var(--surface-2); }
+
+    .game-icon { font-size: 1.6rem; }
+    .game-title { font-size: 1rem; font-weight: 600; flex: 1; }
+    .game-players { font-size: 0.8rem; color: var(--text-muted); }
+    .game-arrow { color: var(--text-muted); font-size: 0.9rem; transition: transform 0.3s; }
+    .game-card.open .game-arrow { transform: rotate(180deg); }
+
+    .game-body {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease;
+      padding: 0 22px;
+      font-size: 0.9rem; color: var(--text-muted); line-height: 1.75;
+    }
+    .game-card.open .game-body { max-height: 400px; padding: 0 22px 20px; }
+
+    .game-body h4 { color: var(--text); font-size: 0.9rem; margin: 10px 0 4px; }
+    .game-body ol, .game-body ul { padding-left: 18px; }
+    .game-body li { margin-bottom: 4px; }
+
+    /* 확률표 */
+    .prob-intro { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.7; }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+
+    thead th {
+      background: var(--table-head); padding: 12px 16px;
+      text-align: center; font-weight: 600; color: var(--text-accent);
+      border-bottom: 1px solid var(--border);
     }
 
-    .step-content h4 { margin-bottom: 4px; font-size: 1rem; }
-    .step-content p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+    tbody td {
+      padding: 10px 16px; text-align: center;
+      border-bottom: 1px solid var(--border); color: var(--text-muted);
+    }
+
+    tbody tr:nth-child(even) td { background: var(--table-stripe); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody td:first-child { font-weight: 600; color: var(--text); }
+
+    .prob-bar { height: 6px; border-radius: 3px; background: var(--accent-2); opacity: 0.7; display: inline-block; vertical-align: middle; margin-left: 6px; }
 
     /* FAQ */
-    .faq-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 60px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
 
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
 
     .faq-q {
-      width: 100%;
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: bold;
-      padding: 18px 20px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      width: 100%; background: none; border: none; color: var(--text);
+      font-size: 0.95rem; font-weight: 600; padding: 16px 20px;
+      text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
+    .faq-q:hover { background: var(--surface-2); }
 
-    .faq-q span { color: var(--text-muted); font-size: 1.2rem; transition: transform 0.3s; }
-    .faq-item.open .faq-q span { transform: rotate(45deg); }
+    .faq-icon { color: var(--text-muted); font-size: 1.1rem; flex-shrink: 0; transition: transform 0.3s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
 
     .faq-a {
-      max-height: 0;
-      overflow: hidden;
+      max-height: 0; overflow: hidden;
       transition: max-height 0.3s ease, padding 0.3s;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.7;
+      font-size: 0.9rem; color: var(--text-muted); line-height: 1.75;
       padding: 0 20px;
     }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 20px 16px; }
 
-    .faq-item.open .faq-a { max-height: 200px; padding: 0 20px 18px; }
-
-    /* ── 푸터 ── */
+    /* FOOTER */
     footer {
-      background: var(--footer-bg);
-      border-top: 1px solid var(--border);
-      padding: 30px 20px;
-      text-align: center;
+      background: var(--footer-bg); border-top: 1px solid var(--border);
+      padding: 32px 20px; text-align: center;
     }
 
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 14px;
-      list-style: none;
-    }
-
-    .footer-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.2s;
-    }
-
+    .footer-links { display: flex; justify-content: center; gap: 20px; list-style: none; flex-wrap: wrap; margin-bottom: 12px; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
     .footer-links a:hover { color: var(--text); }
-
     .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
 
     @media (max-width: 600px) {
-      .hero h1 { font-size: 2rem; }
-      .nav-links { display: none; }
-      .dice { width: 90px; height: 90px; }
+      .hero h1 { font-size: 1.8rem; }
+      .dice { width: 80px; height: 80px; }
+      .dots { width: 60px; height: 60px; }
+      .dot { width: 13px; height: 13px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 네비게이션 -->
-  <nav>
-    <a href="index.html" class="nav-logo">🎲 주사위 굴리기</a>
-    <ul class="nav-links">
-      <li><a href="#how-to-use">사용 방법</a></li>
-      <li><a href="#features">특징</a></li>
-      <li><a href="#faq">자주 묻는 질문</a></li>
-      <li><a href="privacy.html">개인정보처리방침</a></li>
-    </ul>
-    <div class="nav-right">
-      <button class="theme-toggle" id="themeToggle" title="테마 변경">
-        <div class="toggle-thumb" id="toggleThumb">🌙</div>
-      </button>
-    </div>
-  </nav>
+<nav>
+  <a href="index.html" class="nav-logo">🎲 주사위 굴리기</a>
+  <ul class="nav-links">
+    <li><a href="#game-rules">게임 규칙</a></li>
+    <li><a href="#probability">확률표</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="privacy.html">개인정보처리방침</a></li>
+  </ul>
+  <button class="theme-toggle" id="themeToggle" title="테마 변경">
+    <div class="toggle-thumb" id="toggleThumb">🌙</div>
+  </button>
+</nav>
 
-  <!-- 히어로 -->
-  <section class="hero">
-    <h1>🎲 랜덤 주사위 굴리기</h1>
-    <p class="subtitle">온라인에서 무료로 주사위를 굴려보세요. 보드게임, RPG, 수업 활동에 최적!</p>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🆓 무료 · 설치 불필요 · 광고 없는 도구</div>
+  <h1>온라인 주사위 굴리기</h1>
+  <p class="hero-desc">클릭 한 번으로 1~5개의 주사위를 동시에 굴리고 합계를 자동 계산합니다. 보드게임, TRPG, 교육 활동에 바로 사용하세요.</p>
+</section>
 
+<!-- DICE TOOL -->
+<div class="container">
+  <div class="dice-wrap">
     <div class="dice-container" id="diceContainer"></div>
-
     <div class="controls">
-      <div class="dice-count-label">주사위 개수 선택</div>
-      <div class="dice-count-selector" id="countSelector">
+      <div class="count-label">주사위 개수</div>
+      <div class="count-selector" id="countSelector">
         <button class="count-btn active" data-count="1">1</button>
         <button class="count-btn" data-count="2">2</button>
         <button class="count-btn" data-count="3">3</button>
@@ -436,245 +389,365 @@
         <button class="count-btn" data-count="5">5</button>
       </div>
       <button class="roll-btn" id="rollBtn">🎲 굴리기!</button>
-      <div class="result-sum" id="resultSum"></div>
+      <div class="result-display" id="resultSum"></div>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- 특징 카드 -->
-  <section class="content-section" id="features">
-    <h2 class="section-title">왜 이 주사위를 사용해야 할까요?</h2>
+<!-- 특징 -->
+<div class="container">
+  <section class="section">
+    <div class="section-header">
+      <h2>이 도구의 특징</h2>
+      <p>복잡한 설치 없이, 어떤 기기에서든 즉시 사용할 수 있습니다.</p>
+    </div>
     <div class="card-grid">
       <div class="card">
         <div class="card-icon">⚡</div>
-        <h3>빠르고 간편한 사용</h3>
-        <p>별도의 설치나 회원가입 없이 바로 사용할 수 있습니다. 버튼 하나로 즉시 주사위를 굴려보세요.</p>
+        <h3>즉시 사용 가능</h3>
+        <p>회원가입·설치 없이 바로 사용합니다. 사이트에 접속하는 순간부터 주사위를 굴릴 수 있습니다.</p>
       </div>
       <div class="card">
         <div class="card-icon">🎯</div>
-        <h3>완벽한 랜덤성</h3>
-        <p>JavaScript의 난수 생성 알고리즘을 활용해 실제 주사위와 동일한 확률로 결과를 생성합니다.</p>
+        <h3>공정한 랜덤</h3>
+        <p>각 숫자가 나올 확률은 정확히 1/6(약 16.67%)입니다. 조작 없는 순수 난수를 사용합니다.</p>
       </div>
       <div class="card">
         <div class="card-icon">📱</div>
-        <h3>모바일 최적화</h3>
-        <p>스마트폰, 태블릿, PC 어디서든 완벽하게 작동합니다. 반응형 디자인으로 화면 크기에 맞게 조절됩니다.</p>
+        <h3>모든 기기 지원</h3>
+        <p>스마트폰·태블릿·PC 모두에서 최적화된 화면으로 작동합니다. 별도 앱 없이도 동일한 경험을 제공합니다.</p>
       </div>
       <div class="card">
         <div class="card-icon">🌙</div>
-        <h3>다크/라이트 모드</h3>
-        <p>눈이 편한 다크 모드와 밝고 깔끔한 라이트 모드를 지원합니다. 설정은 자동으로 저장됩니다.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🎲</div>
-        <h3>다중 주사위 지원</h3>
-        <p>최대 5개의 주사위를 동시에 굴릴 수 있으며, 결과의 합계를 자동으로 계산해 드립니다.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🆓</div>
-        <h3>완전 무료</h3>
-        <p>광고 없이 모든 기능을 무료로 사용할 수 있습니다. 언제 어디서나 마음껏 사용하세요.</p>
+        <h3>다크 / 라이트 모드</h3>
+        <p>눈에 편한 다크 모드와 밝은 라이트 모드를 지원합니다. 선택한 설정은 다음 방문 시에도 유지됩니다.</p>
       </div>
     </div>
   </section>
+</div>
 
-  <!-- 사용 방법 -->
-  <section class="content-section" id="how-to-use">
-    <h2 class="section-title">사용 방법</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-content">
-          <h4>주사위 개수 선택</h4>
-          <p>화면 중앙의 숫자 버튼(1~5)을 클릭하여 굴릴 주사위의 개수를 선택하세요.</p>
+<!-- 주사위 게임 규칙 -->
+<div class="container">
+  <section class="section" id="game-rules">
+    <div class="section-header">
+      <h2>주사위 게임 규칙 모음</h2>
+      <p>주사위 하나로 즐길 수 있는 다양한 게임 규칙을 소개합니다. 각 항목을 클릭하면 상세 규칙을 확인할 수 있습니다.</p>
+    </div>
+    <div class="game-list">
+
+      <div class="game-card">
+        <div class="game-header">
+          <div class="game-icon">🎳</div>
+          <div class="game-title">벌주 게임 (Pig)</div>
+          <div class="game-players">2명 이상</div>
+          <span class="game-arrow">▼</span>
+        </div>
+        <div class="game-body">
+          <p>순서대로 주사위를 굴려 점수를 쌓는 게임입니다. 간단하지만 운과 전략이 절묘하게 조화됩니다.</p>
+          <h4>기본 규칙</h4>
+          <ol>
+            <li>자기 차례에 주사위를 원하는 만큼 계속 굴릴 수 있습니다.</li>
+            <li>굴릴 때마다 나온 숫자가 이번 차례의 임시 점수에 합산됩니다.</li>
+            <li><strong>1이 나오면</strong> 이번 차례 임시 점수가 모두 사라지고 차례가 넘어갑니다.</li>
+            <li>원하는 시점에 "그만"을 선언하면 임시 점수가 총점에 추가됩니다.</li>
+            <li>먼저 <strong>100점</strong>에 도달한 플레이어가 승리합니다.</li>
+          </ol>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-content">
-          <h4>굴리기 버튼 클릭</h4>
-          <p>빨간색 "굴리기!" 버튼을 클릭하면 선택한 수만큼 주사위가 굴러갑니다.</p>
+
+      <div class="game-card">
+        <div class="game-header">
+          <div class="game-icon">🎰</div>
+          <div class="game-title">파칭코 주사위 (Farkle)</div>
+          <div class="game-players">2~6명</div>
+          <span class="game-arrow">▼</span>
+        </div>
+        <div class="game-body">
+          <p>6개의 주사위를 굴려 특정 조합으로 점수를 쌓는 게임입니다. (이 사이트에서는 최대 5개 지원)</p>
+          <h4>점수 계산표</h4>
+          <ul>
+            <li>1 한 개 = 100점</li>
+            <li>5 한 개 = 50점</li>
+            <li>같은 숫자 3개 = 해당 숫자 × 100점 (1 세 개 = 1000점)</li>
+            <li>모든 숫자 다르게(1~6) = 1500점</li>
+          </ul>
+          <h4>진행 방법</h4>
+          <ol>
+            <li>한 번에 주사위 5개를 굴립니다.</li>
+            <li>점수가 되는 주사위를 골라내고 나머지를 다시 굴릴 수 있습니다.</li>
+            <li>점수가 하나도 없으면 "파클"로 이번 차례 점수를 모두 잃습니다.</li>
+            <li>먼저 10,000점에 도달하면 승리합니다.</li>
+          </ol>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-content">
-          <h4>결과 확인</h4>
-          <p>주사위 애니메이션이 끝나면 각 주사위의 눈과 합계를 확인할 수 있습니다.</p>
+
+      <div class="game-card">
+        <div class="game-header">
+          <div class="game-icon">🏆</div>
+          <div class="game-title">야찌 (Yahtzee)</div>
+          <div class="game-players">2~4명</div>
+          <span class="game-arrow">▼</span>
+        </div>
+        <div class="game-body">
+          <p>5개의 주사위로 포커와 비슷한 조합을 만들어 점수를 겨루는 고전 보드게임입니다.</p>
+          <h4>진행 방법</h4>
+          <ol>
+            <li>한 차례에 최대 <strong>3번</strong> 주사위를 굴릴 수 있습니다.</li>
+            <li>원하는 주사위를 고정하고 나머지만 다시 굴릴 수 있습니다.</li>
+            <li>3번의 기회를 마치면 점수판에 해당 결과를 기록합니다.</li>
+          </ol>
+          <h4>주요 점수 조합</h4>
+          <ul>
+            <li>야찌(5개 같은 숫자): 50점</li>
+            <li>풀하우스(3+2): 25점</li>
+            <li>대스트레이트(1~5 또는 2~6): 40점</li>
+            <li>소스트레이트(4연속): 30점</li>
+          </ul>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <div class="step-content">
-          <h4>반복 사용</h4>
-          <p>원하는 만큼 반복해서 굴릴 수 있습니다. 매번 완전히 랜덤한 결과가 나옵니다.</p>
+
+      <div class="game-card">
+        <div class="game-header">
+          <div class="game-icon">⚔️</div>
+          <div class="game-title">주사위 전투</div>
+          <div class="game-players">2명</div>
+          <span class="game-arrow">▼</span>
+        </div>
+        <div class="game-body">
+          <p>두 명이 각자 주사위를 굴려 높은 숫자가 나온 사람이 이기는 단순하지만 짜릿한 게임입니다.</p>
+          <h4>규칙</h4>
+          <ol>
+            <li>두 플레이어가 동시에 주사위를 1개씩 굴립니다.</li>
+            <li>높은 숫자가 나온 플레이어가 1점을 얻습니다.</li>
+            <li>같은 숫자가 나오면 무승부로 다시 굴립니다.</li>
+            <li>정해진 횟수(예: 10라운드) 후 점수가 높은 사람이 승리합니다.</li>
+          </ol>
+          <h4>변형 규칙</h4>
+          <ul>
+            <li>주사위 2개를 굴려 합계로 비교하면 운의 요소가 줄어듭니다.</li>
+            <li>진 사람이 미리 정한 벌칙을 받는 방식으로도 즐길 수 있습니다.</li>
+          </ul>
         </div>
       </div>
+
+      <div class="game-card">
+        <div class="game-header">
+          <div class="game-icon">📚</div>
+          <div class="game-title">수업 활동 (교육용)</div>
+          <div class="game-players">교실</div>
+          <span class="game-arrow">▼</span>
+        </div>
+        <div class="game-body">
+          <p>선생님과 학생들이 수학 수업이나 확률 실험에서 주사위를 활용하는 방법입니다.</p>
+          <h4>확률 실험</h4>
+          <ol>
+            <li>주사위를 30번 굴려 각 숫자가 나온 횟수를 기록합니다.</li>
+            <li>이론상 각 숫자는 약 5번(30 ÷ 6) 나와야 합니다.</li>
+            <li>실제 결과와 이론값을 비교하며 큰 수의 법칙을 체험합니다.</li>
+          </ol>
+          <h4>무작위 선정</h4>
+          <ul>
+            <li>주사위 숫자로 발표할 모둠 번호를 정합니다.</li>
+            <li>두 주사위의 합으로 1~12 범위의 학번을 선택합니다.</li>
+          </ul>
+        </div>
+      </div>
+
     </div>
   </section>
+</div>
 
-  <!-- 주사위 활용 소개 -->
-  <section class="content-section">
-    <h2 class="section-title">주사위는 어디에 사용할까요?</h2>
-    <div class="card-grid">
-      <div class="card">
-        <div class="card-icon">🧩</div>
-        <h3>보드게임</h3>
-        <p>윷놀이, 부루마블, 젠가 등 다양한 보드게임에서 주사위가 필요할 때 바로 사용하세요. 실제 주사위를 잃어버렸을 때도 유용합니다.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">⚔️</div>
-        <h3>탁상 RPG (TRPG)</h3>
-        <p>던전 앤 드래곤, 패스파인더 등 TRPG 게임에서 일반 6면체 주사위가 필요한 모든 상황에 활용할 수 있습니다.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">📚</div>
-        <h3>교육 활동</h3>
-        <p>수학 수업의 확률 실험, 무작위 학생 선정, 게임형 학습 활동 등 다양한 교육 현장에서 활용 가능합니다.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🎉</div>
-        <h3>파티 게임</h3>
-        <p>파티에서 음료 게임, 벌칙 결정 등 다양한 상황에서 공정한 결정을 내릴 때 사용할 수 있습니다.</p>
-      </div>
+<!-- 확률표 -->
+<div class="container">
+  <section class="section" id="probability">
+    <div class="section-header">
+      <h2>주사위 확률표</h2>
+      <p>주사위 게임 전략 수립에 도움이 되는 확률 정보입니다.</p>
+    </div>
+
+    <p class="prob-intro">
+      공정한 6면체 주사위를 굴릴 때, 각 숫자가 나올 확률은 이론상 동일하게 <strong>1/6 ≈ 16.67%</strong>입니다.
+      주사위 2개를 굴릴 때는 합계가 7이 나올 확률이 가장 높습니다(6/36 = 16.67%).
+      이 차이를 이해하면 보드게임 전략을 세우는 데 유리합니다.
+    </p>
+
+    <h3 style="font-size:1rem; margin-bottom:12px; color:var(--text-accent);">주사위 1개 — 합계 확률</h3>
+    <div class="table-wrap" style="margin-bottom:28px;">
+      <table>
+        <thead>
+          <tr><th>결과</th><th>경우의 수</th><th>확률</th><th>시각화</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>1 / 6</td><td>16.67%</td><td><span class="prob-bar" style="width:60px"></span></td></tr>
+          <tr><td>2</td><td>1 / 6</td><td>16.67%</td><td><span class="prob-bar" style="width:60px"></span></td></tr>
+          <tr><td>3</td><td>1 / 6</td><td>16.67%</td><td><span class="prob-bar" style="width:60px"></span></td></tr>
+          <tr><td>4</td><td>1 / 6</td><td>16.67%</td><td><span class="prob-bar" style="width:60px"></span></td></tr>
+          <tr><td>5</td><td>1 / 6</td><td>16.67%</td><td><span class="prob-bar" style="width:60px"></span></td></tr>
+          <tr><td>6</td><td>1 / 6</td><td>16.67%</td><td><span class="prob-bar" style="width:60px"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:1rem; margin-bottom:12px; color:var(--text-accent);">주사위 2개 — 합계 확률</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>합계</th><th>경우의 수</th><th>확률</th><th>시각화</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2</td><td>1 / 36</td><td>2.78%</td><td><span class="prob-bar" style="width:10px"></span></td></tr>
+          <tr><td>3</td><td>2 / 36</td><td>5.56%</td><td><span class="prob-bar" style="width:20px"></span></td></tr>
+          <tr><td>4</td><td>3 / 36</td><td>8.33%</td><td><span class="prob-bar" style="width:30px"></span></td></tr>
+          <tr><td>5</td><td>4 / 36</td><td>11.11%</td><td><span class="prob-bar" style="width:40px"></span></td></tr>
+          <tr><td>6</td><td>5 / 36</td><td>13.89%</td><td><span class="prob-bar" style="width:50px"></span></td></tr>
+          <tr><td>7</td><td>6 / 36</td><td>16.67%</td><td><span class="prob-bar" style="width:60px"></span></td></tr>
+          <tr><td>8</td><td>5 / 36</td><td>13.89%</td><td><span class="prob-bar" style="width:50px"></span></td></tr>
+          <tr><td>9</td><td>4 / 36</td><td>11.11%</td><td><span class="prob-bar" style="width:40px"></span></td></tr>
+          <tr><td>10</td><td>3 / 36</td><td>8.33%</td><td><span class="prob-bar" style="width:30px"></span></td></tr>
+          <tr><td>11</td><td>2 / 36</td><td>5.56%</td><td><span class="prob-bar" style="width:20px"></span></td></tr>
+          <tr><td>12</td><td>1 / 36</td><td>2.78%</td><td><span class="prob-bar" style="width:10px"></span></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
+</div>
 
-  <!-- FAQ -->
-  <section class="content-section" id="faq">
-    <h2 class="section-title">자주 묻는 질문</h2>
+<!-- FAQ -->
+<div class="container">
+  <section class="section" id="faq">
+    <div class="section-header">
+      <h2>자주 묻는 질문</h2>
+    </div>
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q">이 주사위는 정말 랜덤인가요? <span>+</span></button>
-        <div class="faq-a">네, 브라우저의 Math.random() 함수를 사용하여 완전히 무작위로 결과를 생성합니다. 각 숫자(1~6)가 나올 확률은 동일하게 약 16.67%입니다.</div>
+        <button class="faq-q">결과가 정말 랜덤인가요? <span class="faq-icon">+</span></button>
+        <div class="faq-a">네. 브라우저 내장 난수 생성기(Math.random())를 사용합니다. 각 숫자(1~6)가 나올 확률은 이론상 동일하게 약 16.67%이며, 이전 결과가 다음 결과에 전혀 영향을 미치지 않습니다.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">사용 횟수 제한이 있나요? <span>+</span></button>
-        <div class="faq-a">아니요, 제한이 없습니다. 원하는 만큼 무료로 무제한 사용하실 수 있습니다.</div>
+        <button class="faq-q">주사위를 5개 이상 굴리려면 어떻게 하나요? <span class="faq-icon">+</span></button>
+        <div class="faq-a">현재 최대 5개까지 지원합니다. 5개 이상이 필요하신 경우, 5개를 굴린 결과를 기록한 후 나머지 개수를 추가로 굴리는 방식을 사용하시면 됩니다.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">스마트폰에서도 사용할 수 있나요? <span>+</span></button>
-        <div class="faq-a">물론입니다! 이 사이트는 모바일에 최적화되어 있어 스마트폰, 태블릿, PC 등 모든 기기에서 원활하게 작동합니다.</div>
+        <button class="faq-q">오프라인에서도 사용할 수 있나요? <span class="faq-icon">+</span></button>
+        <div class="faq-a">사이트를 한 번 로드한 후에는 인터넷 연결 없이도 동작합니다. 단, 최초 접속 시에는 인터넷이 필요합니다.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">다크 모드 설정이 유지되나요? <span>+</span></button>
-        <div class="faq-a">네, 선택하신 테마(다크/라이트)는 브라우저의 로컬 스토리지에 저장되어 다음 방문 시에도 동일한 설정으로 표시됩니다.</div>
+        <button class="faq-q">다크 모드 설정이 유지되나요? <span class="faq-icon">+</span></button>
+        <div class="faq-a">네. 선택한 테마는 브라우저 로컬 스토리지에 저장됩니다. 브라우저를 닫고 다시 열어도 동일한 테마가 적용됩니다.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">주사위를 5개 이상 굴릴 수 있나요? <span>+</span></button>
-        <div class="faq-a">현재는 최대 5개까지 지원합니다. 더 많은 주사위가 필요하신 경우 여러 번 굴려 결과를 합산하시면 됩니다.</div>
+        <button class="faq-q">개인정보를 수집하나요? <span class="faq-icon">+</span></button>
+        <div class="faq-a">이 서비스는 개인 식별 정보를 직접 수집하지 않습니다. 테마 설정만 사용자 기기에 로컬로 저장됩니다. 자세한 내용은 개인정보처리방침을 확인해 주세요.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">보드게임에서 진짜 주사위 대신 써도 되나요? <span class="faq-icon">+</span></button>
+        <div class="faq-a">물론입니다! 이 도구는 실제 주사위와 동일한 확률을 제공합니다. 주사위를 분실했거나 빠르게 결과가 필요할 때 대체재로 사용하기 적합합니다.</div>
       </div>
     </div>
   </section>
+</div>
 
-  <!-- 푸터 -->
-  <footer>
-    <ul class="footer-links">
-      <li><a href="index.html">홈</a></li>
-      <li><a href="#how-to-use">사용 방법</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="privacy.html">개인정보처리방침</a></li>
-    </ul>
-    <p class="footer-copy">© 2025 랜덤 주사위 굴리기. All rights reserved.</p>
-  </footer>
+<!-- FOOTER -->
+<footer>
+  <ul class="footer-links">
+    <li><a href="index.html">홈</a></li>
+    <li><a href="#game-rules">게임 규칙</a></li>
+    <li><a href="#probability">확률표</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="privacy.html">개인정보처리방침</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 온라인 주사위 굴리기. All rights reserved.</p>
+</footer>
 
-  <script>
-    const dotPatterns = {
-      1: [4], 2: [2, 6], 3: [2, 4, 6],
-      4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8],
-    };
+<script>
+  const dotPatterns = {
+    1: [4], 2: [2, 6], 3: [2, 4, 6],
+    4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8],
+  };
 
-    let diceCount = 1;
+  // 테마
+  const html = document.documentElement;
+  const thumb = document.getElementById('toggleThumb');
 
-    // 테마
-    const html = document.documentElement;
-    const thumb = document.getElementById('toggleThumb');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    thumb.textContent = t === 'dark' ? '🌙' : '☀️';
+    localStorage.setItem('theme', t);
+  }
 
-    function applyTheme(theme) {
-      html.setAttribute('data-theme', theme);
-      thumb.textContent = theme === 'dark' ? '🌙' : '☀️';
-      localStorage.setItem('theme', theme);
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  applyTheme(localStorage.getItem('theme') || 'dark');
+
+  // 주사위
+  function createDiceEl() {
+    const d = document.createElement('div');
+    d.className = 'dice';
+    const dots = document.createElement('div');
+    dots.className = 'dots';
+    for (let i = 0; i < 9; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'dot hidden';
+      dots.appendChild(dot);
     }
+    d.appendChild(dots);
+    return d;
+  }
 
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  function renderDice(n) {
+    const c = document.getElementById('diceContainer');
+    c.innerHTML = '';
+    for (let i = 0; i < n; i++) c.appendChild(createDiceEl());
+  }
+
+  function showValue(el, v) {
+    const dots = el.querySelectorAll('.dot');
+    dots.forEach(d => d.classList.add('hidden'));
+    dotPatterns[v].forEach(i => dots[i].classList.remove('hidden'));
+  }
+
+  function rollAll() {
+    const els = document.querySelectorAll('.dice');
+    const vals = [];
+    els.forEach(d => {
+      d.classList.remove('rolling');
+      void d.offsetWidth;
+      d.classList.add('rolling');
+      const v = Math.floor(Math.random() * 6) + 1;
+      vals.push(v);
+      showValue(d, v);
+      d.addEventListener('animationend', () => d.classList.remove('rolling'), { once: true });
     });
+    const sum = vals.reduce((a, b) => a + b, 0);
+    const el = document.getElementById('resultSum');
+    el.innerHTML = vals.length > 1
+      ? `합계: <strong>${sum}</strong>`
+      : `결과: <strong>${vals[0]}</strong>`;
+  }
 
-    applyTheme(localStorage.getItem('theme') || 'dark');
+  document.getElementById('countSelector').addEventListener('click', e => {
+    if (!e.target.dataset.count) return;
+    document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    renderDice(parseInt(e.target.dataset.count));
+    document.getElementById('resultSum').innerHTML = '';
+  });
 
-    // 주사위
-    function createDiceEl() {
-      const dice = document.createElement('div');
-      dice.className = 'dice';
-      const dots = document.createElement('div');
-      dots.className = 'dots';
-      for (let i = 0; i < 9; i++) {
-        const dot = document.createElement('div');
-        dot.className = 'dot hidden';
-        dots.appendChild(dot);
-      }
-      dice.appendChild(dots);
-      return dice;
-    }
+  document.getElementById('rollBtn').addEventListener('click', rollAll);
 
-    function renderDice(count) {
-      const container = document.getElementById('diceContainer');
-      container.innerHTML = '';
-      for (let i = 0; i < count; i++) container.appendChild(createDiceEl());
-    }
+  // 게임 규칙 토글
+  document.querySelectorAll('.game-header').forEach(h => {
+    h.addEventListener('click', () => h.closest('.game-card').classList.toggle('open'));
+  });
 
-    function showValue(diceEl, value) {
-      const allDots = diceEl.querySelectorAll('.dot');
-      allDots.forEach(d => d.classList.add('hidden'));
-      dotPatterns[value].forEach(idx => allDots[idx].classList.remove('hidden'));
-    }
+  // FAQ 토글
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.faq-item').classList.toggle('open'));
+  });
 
-    function rollAll() {
-      const diceEls = document.querySelectorAll('.dice');
-      const values = [];
-      diceEls.forEach(dice => {
-        dice.classList.remove('rolling');
-        void dice.offsetWidth;
-        dice.classList.add('rolling');
-        const val = Math.floor(Math.random() * 6) + 1;
-        values.push(val);
-        showValue(dice, val);
-        dice.addEventListener('animationend', () => dice.classList.remove('rolling'), { once: true });
-      });
-      const sum = values.reduce((a, b) => a + b, 0);
-      const resultEl = document.getElementById('resultSum');
-      resultEl.innerHTML = values.length > 1
-        ? `합계: <span>${sum}</span>`
-        : `결과: <span>${values[0]}</span>`;
-    }
-
-    document.getElementById('countSelector').addEventListener('click', e => {
-      if (!e.target.dataset.count) return;
-      document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));
-      e.target.classList.add('active');
-      diceCount = parseInt(e.target.dataset.count);
-      renderDice(diceCount);
-      document.getElementById('resultSum').innerHTML = '';
-    });
-
-    document.getElementById('rollBtn').addEventListener('click', rollAll);
-
-    // FAQ 토글
-    document.querySelectorAll('.faq-q').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        item.classList.toggle('open');
-      });
-    });
-
-    // 네비게이션 부드러운 스크롤
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        const target = document.querySelector(a.getAttribute('href'));
-        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
-      });
-    });
-
-    renderDice(1);
-  </script>
+  renderDice(1);
+</script>
 </body>
 </html>
