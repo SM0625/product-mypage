@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 - 랜덤 주사위 굴리기</title>
+  <meta name="description" content="랜덤 주사위 굴리기 서비스의 개인정보처리방침입니다." />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1980071853132734"
+     crossorigin="anonymous"></script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      --surface: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.1);
+      --text: #ffffff;
+      --text-muted: #aad4f5;
+      --nav-bg: rgba(15,20,50,0.85);
+      --toggle-bg: rgba(255,255,255,0.15);
+      --toggle-hover: rgba(255,255,255,0.25);
+      --footer-bg: rgba(0,0,0,0.3);
+    }
+    :root[data-theme="light"] {
+      --bg: linear-gradient(135deg, #f0f7ff, #ddeeff, #c8e4f8);
+      --surface: rgba(255,255,255,0.7);
+      --border: rgba(0,0,0,0.1);
+      --text: #1a1a2e;
+      --text-muted: #2c6899;
+      --nav-bg: rgba(255,255,255,0.9);
+      --toggle-bg: rgba(0,0,0,0.12);
+      --toggle-hover: rgba(0,0,0,0.2);
+      --footer-bg: rgba(0,0,0,0.07);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      font-family: 'Segoe UI', sans-serif;
+      color: var(--text);
+      transition: background 0.4s, color 0.4s;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 30px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .theme-toggle {
+      width: 52px; height: 28px;
+      background: var(--toggle-bg);
+      border: none; border-radius: 50px;
+      cursor: pointer; display: flex;
+      align-items: center; padding: 3px;
+      transition: background 0.3s;
+    }
+    .theme-toggle:hover { background: var(--toggle-hover); }
+    .toggle-thumb {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #fff; display: flex; align-items: center;
+      justify-content: center; font-size: 13px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    [data-theme="light"] .toggle-thumb { transform: translateX(24px); }
+
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 100px 20px 80px;
+    }
+
+    h1 { font-size: 2rem; margin-bottom: 8px; }
+    .updated { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 40px; }
+
+    .policy-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .policy-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .policy-section p, .policy-section li {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .policy-section ul { padding-left: 20px; }
+    .policy-section li { margin-bottom: 6px; }
+
+    footer {
+      background: var(--footer-bg);
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    footer a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; }
+    footer a:hover { color: var(--text); }
+    .footer-copy { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">🎲 주사위 굴리기</a>
+    <button class="theme-toggle" id="themeToggle" title="테마 변경">
+      <div class="toggle-thumb" id="toggleThumb">🌙</div>
+    </button>
+  </nav>
+
+  <div class="content">
+    <h1>개인정보처리방침</h1>
+    <p class="updated">최종 수정일: 2025년 1월 1일</p>
+
+    <div class="policy-section">
+      <h2>1. 개요</h2>
+      <p>랜덤 주사위 굴리기(이하 "서비스")는 이용자의 개인정보를 중요시하며, 「개인정보 보호법」을 준수하고 있습니다. 본 방침은 서비스가 어떤 정보를 수집하고 어떻게 사용하는지를 안내합니다.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. 수집하는 정보</h2>
+      <p>본 서비스는 회원가입이나 로그인이 필요하지 않으며, 이용자의 개인 식별 정보를 직접 수집하지 않습니다. 다만, 아래와 같은 정보가 자동으로 수집될 수 있습니다.</p>
+      <ul>
+        <li>브라우저 종류 및 버전</li>
+        <li>운영체제 정보</li>
+        <li>접속 시간 및 방문 페이지</li>
+        <li>IP 주소 (익명 처리)</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. 쿠키 및 로컬 스토리지</h2>
+      <p>서비스는 이용자의 테마 설정(다크/라이트 모드)을 기억하기 위해 브라우저의 로컬 스토리지를 사용합니다. 이 데이터는 서버로 전송되지 않으며 이용자의 기기에만 저장됩니다. 브라우저 설정에서 언제든지 삭제할 수 있습니다.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. 광고 서비스 (Google AdSense)</h2>
+      <p>본 서비스는 Google AdSense를 통해 광고를 게재할 수 있습니다. Google은 이용자의 방문 기록을 기반으로 맞춤형 광고를 표시할 수 있으며, 이를 위해 쿠키를 사용합니다.</p>
+      <ul>
+        <li>Google의 개인정보 처리방침: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+        <li>Google 광고 설정 관리: <a href="https://adssettings.google.com" target="_blank" rel="noopener">https://adssettings.google.com</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. 제3자 정보 공유</h2>
+      <p>서비스는 법적 요구가 있는 경우를 제외하고 이용자의 정보를 제3자에게 판매하거나 공유하지 않습니다.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. 이용자의 권리</h2>
+      <p>이용자는 언제든지 브라우저의 쿠키 및 로컬 스토리지를 삭제하여 저장된 설정 정보를 제거할 수 있습니다. 광고 맞춤화를 원하지 않으실 경우 Google 광고 설정에서 비활성화하실 수 있습니다.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. 방침 변경</h2>
+      <p>개인정보처리방침이 변경될 경우 본 페이지를 통해 공지합니다. 변경된 방침은 공지 후 즉시 효력이 발생합니다.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>8. 문의</h2>
+      <p>개인정보처리방침에 관한 문의사항이 있으시면 아래 이메일로 연락해 주세요.<br />
+      이메일: bi20100@naver.com</p>
+    </div>
+  </div>
+
+  <footer>
+    <a href="index.html">← 홈으로 돌아가기</a>
+    <p class="footer-copy">© 2025 랜덤 주사위 굴리기. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const html = document.documentElement;
+    const thumb = document.getElementById('toggleThumb');
+    function applyTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      thumb.textContent = theme === 'dark' ? '🌙' : '☀️';
+      localStorage.setItem('theme', theme);
+    }
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+    applyTheme(localStorage.getItem('theme') || 'dark');
+  </script>
+</body>
+</html>
